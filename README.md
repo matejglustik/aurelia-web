@@ -1,43 +1,34 @@
-# AURELIA – web s CMS cez GitHub (Netlify Drop alebo GitHub Pages)
+# ARKON — Premium Edition + Decap CMS
+Ukážkový web GLSTK Studio. Fiktívna spoločnosť, ilustračné vizualizácie. Kontaktný formulár je demo.
 
-Statická stránka bez buildu. Texty, modely, ceny, blog, motta a sociálne siete sa upravujú v administrácii (`/admin/`).
+## 1. GitHub a Netlify
+- Rozbaľ ZIP a nahraj **obsah** priečinka ARKON-Premium-Edit do koreňa repozitára na GitHube (vetva main).
+- Na Netlify zvoľ Add new project → Import an existing project → GitHub a vyber repozitár. Nie ručný Netlify Drop, pretože potrebuješ automatické nasadenie po zmenách.
+- Nastavenia buildu sa načítajú z netlify.toml. Build command: `node scripts/configure-cms.cjs`, publish directory: `.`. Skript doplní názov GitHub repozitára z REPOSITORY_URL alebo git origin. Ak sa to nepodarí, zmeň `repo: YOUR-GITHUB/arkon` v admin/config.yml na svoje `pouzivatel/repozitar`. Vetva je main; pri inej vetve uprav branch.
 
-## A) Rýchlo na Netlify: drag & drop
-1. Rozbaľ `hodinky-cms.zip`.
-2. Otvor https://app.netlify.com/drop a **pretiahni celý rozbalený priečinok** (index.html musí byť priamo v ňom).
-3. Netlify ti hneď dá adresu a stránka **funguje celá** (3D hodinky, obchod, blog).
-   Názov a vlastnú doménu zmeníš v *Site configuration → Domain management*.
+## 2. Prihlásenie do /admin/ (jednorazovo)
+1. Otvor https://github.com/settings/applications/new a vytvor OAuth App.
+2. Application name: ARKON CMS; Homepage URL: tvoja skutočná Netlify adresa.
+3. Authorization callback URL: `https://api.netlify.com/auth/done`.
+4. Zaregistruj aplikáciu a vytvor Client Secret. Client ID a Client Secret vlož len do nastavení Netlify, nie do GitHubu, HTML ani verejného config.yml.
+5. Netlify → Project configuration → Security (alebo Access & security) → OAuth → Authentication providers → Install provider → GitHub. Vlož Client ID a Client Secret a potvrď.
+6. Otvor svoju doménu s `/admin/`, klikni na Login with GitHub a povoľ autorizáciu. Účet musí mať právo zapisovať do repozitára.
+7. Vyber Obsah stránky ARKON → sekciu → uprav polia → Publish. Netlify automaticky nasadí nový commit na main. Ak máš zapnuté pravidlá ochrany vetvy, musí byť povolený zápis cez tento účet.
 
-### Aby fungovalo CMS (jednorazovo)
-CMS ukladá zmeny do GitHub repozitára, takže potrebuje repozitár:
-1. Na GitHube vytvor repozitár a nahraj do neho obsah tohto priečinka.
-2. V súbore `admin/config.yml` zmeň `repo:` na `tvoje-meno/nazov-repozitara`.
-3. **Prepoj Netlify s týmto repozitárom** (*Site configuration → Build & deploy → Continuous deployment → Link repository*; ak možnosť nevidíš, vytvor nový Netlify site cez *Add new site → Import an existing project*, publish directory nechaj prázdny alebo `.`). Potom sa každá zmena z CMS sama nasadí za ~1 minútu.
-4. Otvor `https://tvoja-adresa.netlify.app/admin/` a prihlás sa cez **Sign in with token**
-   (GitHub → Settings → Developer settings → Fine-grained token → len tento repozitár, **Contents: Read and write**).
+Používa sa GitHub backend s Netlify OAuth, nie zastaraný Git Gateway. Dokumentácia: https://decapcms.org/docs/github-backend/ a https://docs.netlify.com/manage/security/secure-access-to-sites/oauth-provider-tokens/.
 
-Bez kroku 3 sa zmeny z CMS uložia na GitHub, ale web na Netlify sa nezmení, kým ho znova nedropneš.
-Úplne bez GitHubu: uprav JSON súbory v `content/` ručne a priečinok znova dropni.
+## Čo sa dá meniť
+- Značka, voliteľné logo, úvodné texty, fotografie, tlačidlá.
+- Pridávanie, mazanie a zmena poradia služieb a projektov. Každá služba má ikonu; prvé štyri sú aj v skratkách pod hero. Projekty majú tri kategórie a galériu s prepínaním šípkami. Služby môžu mať vlastnú fotografiu.
+- Texty o firme, postup, kontaktné údaje, SEO a vybrané farby, zapnutie/vypnutie animácií.
+- Obrázky sa ukladajú do assets/images. Nahraj ostré fotografie; pre hero odporúčame šírku aspoň 1920 px.
+CMS nie je drag-and-drop editor rozloženia. Nové typy sekcií, CSS, navigácia a ďalšie funkcie sa upravujú v kóde. Formulár reálne neposiela dopyty.
 
-## B) GitHub Pages
-Repozitár → *Settings → Pages → Deploy from a branch → `main` / `(root)`*. Admin je na `/admin/` rovnako.
+## Lokálne testovanie
+Web: `python -m http.server 8000` → http://localhost:8000. Pri file:// funguje aktualizovaný záložný obsah. Voliteľný lokálny CMS: `npx decap-server` v koreňovom priečinku a v druhom termináli HTTP server. Potrebuje Node.js a internet pri prvom spustení. Admin načítava Decap CMS z CDN. Produkčné prihlásenie vyžaduje vyššie uvedené OAuth nastavenie.
 
-## Obsah balíka
-- `index.html` – stránka; číta `content/*.json` (vstavaná záloha obsahu je v `<script id="fb">`).
-- `content/site.json` – texty, motta, výhody, päta, sociálne siete.
-- `content/models.json` – modely (popis, cena, súčiastky, blog, 3D vzhľad: farby, luneta, náramok, kov…).
-- `content/posts.json` – ďalšie články v blogu.
-- `admin/` – Sveltia CMS (`index.html`, `config.yml`).
-- `_headers`, `netlify.toml` – nastavenia pre Netlify. `.nojekyll` – pre GitHub Pages.
+## Aktualizácia existujúceho webu
+Nahraď súbory na existujúcom GitHub repozitári, ponechaj svoje nastavenia Netlify OAuth. Ak si už manuálne nastavil backend.repo, zachovaj svoju hodnotu. Pred nahradením JSON súborov si zálohuj vlastné CMS zmeny.
 
-## Čo upravovať v CMS
-- **Stránka**: motta (pri každom obnovení iné), texty, výhody, odkazy na Instagram, Facebook, TikTok, YouTube…
-- **Modely hodiniek**: pridávanie, poradie (ťahaním), ceny, popisy, vlastné fotky (ak ich nenahráš, stránka ich vyrenderuje z 3D).
-- **Blog – ďalšie články**: samostatné články s fotkou.
-
-## Dôležité
-- Košík je ukážkový: platba ani objednávky nie sú pripojené (treba napr. Stripe alebo Shopify).
-- Ceny, záruka, doprava, texty a články sú ukážkové.
-- Nový *tvar* hodiniek (iný typ lunety/náramku) vyžaduje zásah do kódu; kombinácie existujúcich typov a farby sa menia v CMS.
-- Admin sa načítava z unpkg; po prvom spustení pripni verziu v `admin/index.html` (`@sveltia/cms@X.Y.Z`).
-- Lokálny náhľad: `python3 -m http.server 8000` v priečinku. Otvorenie `index.html` priamo zo súboru použije vstavanú zálohu obsahu.
+## Nové nastavenia pätičky
+V /admin/ → Obsah stránky ARKON → Pätička a sklenený efekt môžeš meniť slogan, texty odkazov, copyright, podpis, fotografiu pozadia, nepriehľadnosť skla (35–90 %) a zobrazenie kontaktných údajov. Údaje pre e-mail, telefón a adresu sa berú zo sekcie Kontakt. Prázdne kontaktné údaje sa nezobrazujú.

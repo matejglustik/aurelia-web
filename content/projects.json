@@ -1,0 +1,39 @@
+{
+  "eyebrow": "02 / Architektonické koncepty",
+  "heading": "Stavby s vlastným charakterom.",
+  "description": "Objavte naše architektonické koncepty. Každý ukazuje iný prístup k priestoru, materiálom a detailom. Všetky projekty sú ilustračné vizualizácie, nie realizované stavby.",
+  "items": [
+    {
+      "title": "Villa Lumina",
+      "category": "REZIDENČNÁ ARCHITEKTÚRA / KONCEPT",
+      "description": "Koncept moderného rodinného domu s čistými líniami, otvoreným priestorom a prirodzeným osvetlením.",
+      "image": "/assets/images/villa-lumina.webp",
+      "alt": "Vizualizácia modernej rezidencie",
+      "type": "home"
+    },
+    {
+      "title": "Ridge House",
+      "category": "MODERNÁ ARCHITEKTÚRA / KONCEPT",
+      "description": "Koncept moderného domu so sedlovou strechou, prírodným kameňom, drevom a veľkými presklenými plochami.",
+      "image": "/assets/images/ridge-house.webp",
+      "alt": "Ilustračná vizualizácia modernej rezidencie v kopcovitej krajine",
+      "type": "modern"
+    },
+    {
+      "title": "Urban Point",
+      "category": "KOMERČNÉ STAVBY / KONCEPT",
+      "description": "Koncept administratívnej budovy s presklenou fasádou, drevenými lamelami a kultivovaným vstupným priestorom.",
+      "image": "/assets/images/urban-point.webp",
+      "alt": "Moderná trojpodlažná administratívna budova",
+      "type": "commercial"
+    },
+    {
+      "title": "Residence North",
+      "category": "RODINNÉ DOMY / KONCEPT",
+      "description": "Koncept súčasného rodinného domu s veľkorysým presklením a prepojením terasy so záhradou.",
+      "image": "/assets/images/hero.webp",
+      "alt": "Moderný rodinný dom s osvetlenou terasou za súmraku",
+      "type": "home"
+    }
+  ]
+}

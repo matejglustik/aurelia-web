@@ -1,180 +1,333 @@
-# ---------------------------------------------------------------
-# Prihlásenie: GitHub + osobný prístupový token (funguje aj na Netlify,
-# aj keď si stránku iba "dropol" bez prepojenia na Git).
-# Zmeň riadok "repo:" nižšie na tvoj repozitár (MENO/NAZOV).
-# Ak máš stránku na Netlify prepojenú s Gitom a používaš Netlify Identity,
-# nahraď blok backend týmto:
-#   backend:
-#     name: git-gateway
-#     branch: main
-# ---------------------------------------------------------------
 backend:
   name: github
-  repo: matejglustik/aurelia-web   
+  repo: YOUR-GITHUB/arkon
   branch: main
-
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+media_folder: assets/images
+public_folder: /assets/images
 local_backend: true
-media_folder: assets/uploads
-public_folder: assets/uploads
-
+logo_url: /admin/logo.svg
 collections:
-  - name: site
-    label: Stránka
-    files:
-      - name: site
-        label: Hlavné texty a odkazy
-        file: content/site.json
-        fields:
-          - { label: Názov značky, name: brand, widget: string }
-          - { label: Názov stránky (karta prehliadača), name: title, widget: string }
-          - { label: Malý nadpis v úvode, name: eyebrow, widget: string }
-          - { label: Text tlačidla v úvode, name: cta, widget: string }
-          - { label: Mena, name: currency, widget: string }
-          - label: Motta v úvode
-            name: mottos
-            hint: Pri každom obnovení stránky sa zobrazí jedno z nich.
-            widget: list
-            summary: "{{fields.before}}{{fields.accent}}"
-            fields:
-              - { label: Začiatok vety, name: before, widget: string }
-              - { label: Zvýraznené slová (kurzívou), name: accent, widget: string }
-          - label: Obchod
-            name: shop
-            widget: object
-            fields:
-              - { label: Malý nadpis, name: eyebrow, widget: string }
-              - { label: Nadpis, name: title, widget: string }
-              - { label: Úvodný text, name: lead, widget: text }
-          - label: Prečo AURELIA
-            name: why
-            widget: object
-            fields:
-              - { label: Malý nadpis, name: eyebrow, widget: string }
-              - { label: Nadpis, name: title, widget: string }
-              - label: Výhody
-                name: items
-                widget: list
-                summary: "{{fields.title}}"
-                fields:
-                  - label: Ikona
-                    name: icon
-                    widget: select
-                    options:
-                      - { label: Štít (záruka), value: shield }
-                      - { label: Kamión (doprava), value: truck }
-                      - { label: Šípka (vrátenie), value: ret }
-                      - { label: Ozubené koleso (výroba), value: gear }
-                  - { label: Názov, name: title, widget: string }
-                  - { label: Text, name: text, widget: text }
-          - label: Blog na úvodnej strane
-            name: teaser
-            widget: object
-            fields:
-              - { label: Malý nadpis, name: eyebrow, widget: string }
-              - { label: Nadpis, name: title, widget: string }
-              - { label: Text tlačidla, name: button, widget: string }
-          - label: Stránka Blog
-            name: blog
-            widget: object
-            fields:
-              - { label: Malý nadpis, name: eyebrow, widget: string }
-              - { label: Nadpis, name: title, widget: string }
-              - { label: Úvodný text, name: lead, widget: text }
-          - label: Päta stránky
-            name: footer
-            widget: object
-            fields:
-              - { label: Text, name: text, widget: text }
-              - { label: Copyright, name: copyright, widget: string }
-          - label: Sociálne siete
-            name: socials
-            widget: list
-            summary: "{{fields.name}}"
-            fields:
-              - { label: Názov, name: name, widget: string }
-              - label: Ikona
-                name: icon
-                widget: select
-                options: [instagram, facebook, tiktok, youtube, x, link]
-              - { label: Odkaz (celá adresa profilu), name: url, widget: string }
-
-  - name: models
-    label: Modely hodiniek
-    files:
-      - name: models
-        label: Zoznam modelov
-        file: content/models.json
-        fields:
-          - label: Modely
-            name: models
-            hint: Prvý model v zozname je hlavný model v úvode. Poradie meníš ťahaním.
-            widget: list
-            summary: "{{fields.name}} · {{fields.price}}"
-            fields:
-              - { label: Názov, name: name, widget: string }
-              - { label: Kategória (v obchode a menu), name: category, widget: string }
-              - { label: Malý nadpis nad názvom, name: eyebrow, widget: string }
-              - { label: Popis pri hodinkách, name: description, widget: text }
-              - { label: Súčiastky (zoznam pri rozložení, odporúčame 10), name: parts, widget: list, field: { label: Súčiastka, name: item, widget: string } }
-              - { label: Cena, name: price, widget: number, value_type: int, min: 0 }
-              - { label: Parametre (v blogu), name: specs, widget: list, field: { label: Parameter, name: item, widget: string } }
-              - { label: Nadpis článku v blogu, name: blog_title, widget: string }
-              - { label: Úvod článku (aj v obchode), name: blog_lead, widget: text }
-              - { label: Text článku (odstavce), name: blog_text, widget: list, field: { label: Odstavec, name: item, widget: text } }
-              - { label: Popisky fotiek (4), name: captions, widget: list, field: { label: Popisok, name: item, widget: string } }
-              - { label: Vlastné fotky (4, nepovinné), name: photos, required: false, widget: list, field: { label: Fotka, name: item, widget: image, required: false } }
-              - { label: Vlastná miniatúra v menu (nepovinné), name: thumb, widget: image, required: false }
-              - { label: Zobraziť v ukážke blogu dole na stránke, name: teaser, widget: boolean, default: false }
-              - label: 3D vzhľad hodiniek
-                name: recipe
-                widget: object
-                collapsed: true
-                fields:
-                  - label: Farby ciferníka (stred, prechod, okraj)
-                    name: dial
-                    widget: list
-                    min: 3
-                    max: 3
-                    field: { label: Farba, name: c, widget: color }
-                  - { label: Farba písma na ciferníku, name: text_color, widget: color }
-                  - { label: Stupnica minút, name: track_color, widget: select, options: [{ label: Svetlá, value: light }, { label: Tmavá, value: dark }] }
-                  - { label: Slnečné brúsenie ciferníka, name: sunburst, widget: boolean, default: false }
-                  - { label: Text pod značkou (riadok 1), name: line1, widget: string, required: false }
-                  - { label: Text pod značkou (riadok 2), name: line2, widget: string, required: false }
-                  - { label: Text dole na ciferníku, name: line3, widget: string, required: false }
-                  - { label: Názov modelu dole na ciferníku, name: dial_name, widget: string, required: false }
-                  - { label: Indexy, name: indices, widget: select, options: [{ label: Paličky, value: bat }, { label: Svietiace bodky, value: dot }] }
-                  - { label: Luneta, name: bezel, widget: select, options: [{ label: Rebrovaná, value: flute }, { label: Hladká, value: smooth }, { label: Potápačská (keramická), value: dive }, { label: Tachymeter, value: tach }] }
-                  - { label: Ručičky, name: hands, widget: select, options: [{ label: Klasické, value: bat }, { label: Mercedes, value: merc }] }
-                  - { label: Náramok, name: bracelet, widget: select, options: [{ label: Jubilejný, value: jub }, { label: Oyster, value: oys }, { label: Polkruhový, value: pres }, { label: Kožený remienok, value: lea }] }
-                  - { label: Kov, name: metal, widget: select, options: [{ label: Oceľ, value: steel }, { label: Žlté zlato, value: gold }, { label: Ružové zlato, value: rose }] }
-                  - { label: Farba kože, name: leather_color, widget: color, required: false }
-                  - { label: Ochrana korunky, name: crown_guards, widget: boolean, default: false }
-                  - { label: Druhé časové pásmo (GMT ručička), name: gmt, widget: boolean, default: false }
-                  - { label: Bez dátumu, name: no_date, widget: boolean, default: false }
-                  - { label: Okienko s dňom v týždni, name: day_window, widget: boolean, default: false }
-                  - { label: Veľké číslice 3-6-9, name: numerals_369, widget: boolean, default: false }
-                  - { label: Rímske číslice, name: roman, widget: boolean, default: false }
-                  - { label: Tri pomocné ciferníky (chronograf), name: subdials, widget: boolean, default: false }
-                  - { label: Farba pomocných ciferníkov, name: subdial_fill, widget: color, required: false }
-                  - { label: Farba pomocných ciferníkov – značky, name: subdial_text, widget: color, required: false }
-                  - { label: Pumpy chronografu, name: pushers, widget: boolean, default: false }
-
-  - name: posts
-    label: Blog – ďalšie články
-    files:
-      - name: posts
-        label: Články
-        file: content/posts.json
-        fields:
-          - label: Články
-            name: posts
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { label: Nadpis, name: title, widget: string }
-              - { label: Kategória, name: category, widget: string }
-              - { label: Dátum (napr. 2026-11-12), name: date, widget: string, required: false }
-              - { label: Úvod, name: lead, widget: text }
-              - { label: Fotka, name: image, widget: image, required: false }
-              - { label: Text (odstavce oddeľ prázdnym riadkom), name: body, widget: text }
+- name: website
+  label: Obsah stránky ARKON
+  files:
+  - name: hero
+    label: Úvod a značka
+    file: content/hero.json
+    format: json
+    fields:
+    - name: brand
+      label: Názov značky
+      widget: string
+    - name: subtitle
+      label: Podnadpis značky
+      widget: string
+    - name: eyebrow
+      label: Úvodný štítok
+      widget: string
+    - name: description
+      label: Úvodný text
+      widget: text
+    - name: primary_button
+      label: Hlavné tlačidlo
+      widget: string
+    - name: secondary_button
+      label: Druhé tlačidlo
+      widget: string
+    - name: headline_1
+      label: Nadpis – riadok 1
+      widget: string
+    - name: headline_2
+      label: Nadpis – riadok 2
+      widget: string
+    - name: headline_3
+      label: Nadpis – riadok 3
+      widget: string
+    - name: image
+      label: Hlavná fotografia
+      widget: image
+    - name: image_alt
+      label: Popis fotografie
+      widget: string
+    - name: logo
+      label: Vlastné logo (voliteľné)
+      widget: image
+      required: false
+    - name: nav_button
+      label: Tlačidlo navigácie
+      widget: string
+  - name: services
+    label: Služby
+    file: content/services.json
+    format: json
+    fields:
+    - name: eyebrow
+      label: Označenie sekcie
+      widget: string
+    - name: heading
+      label: Nadpis
+      widget: text
+    - name: description
+      label: Popis
+      widget: text
+    - name: items
+      label: Zoznam služieb
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Názov
+        widget: string
+      - name: text
+        label: Popis
+        widget: text
+      - name: shortcut
+        label: Krátky názov pod úvodom
+        widget: text
+      - name: icon
+        label: Ikona
+        widget: select
+        options:
+        - label: Dom
+          value: house
+        - label: Vrstvy
+          value: layers
+        - label: Fasáda
+          value: wall
+        - label: Plán
+          value: plan
+      - name: image
+        label: Fotografia služby
+        widget: image
+        required: false
+  - name: projects
+    label: Projekty
+    file: content/projects.json
+    format: json
+    fields:
+    - name: eyebrow
+      label: Označenie sekcie
+      widget: string
+    - name: heading
+      label: Nadpis
+      widget: text
+    - name: description
+      label: Popis
+      widget: text
+    - name: items
+      label: Zoznam projektov
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - name: title
+        label: Názov
+        widget: string
+      - name: category
+        label: Štítok
+        widget: string
+      - name: type
+        label: Filter
+        widget: select
+        options:
+        - label: Rodinné domy
+          value: home
+        - label: Moderná architektúra
+          value: modern
+        - label: Komerčné stavby
+          value: commercial
+      - name: description
+        label: Detail
+        widget: text
+      - name: image
+        label: Fotografia
+        widget: image
+      - name: alt
+        label: Alternatívny text
+        widget: string
+  - name: about
+    label: O spoločnosti
+    file: content/about.json
+    format: json
+    fields:
+    - name: eyebrow
+      label: Označenie sekcie
+      widget: string
+    - name: heading
+      label: Nadpis
+      widget: text
+    - name: paragraph_1
+      label: Odsek 1
+      widget: text
+    - name: paragraph_2
+      label: Odsek 2
+      widget: text
+    - name: value_1
+      label: Hodnota 1
+      widget: string
+    - name: value_2
+      label: Hodnota 2
+      widget: string
+    - name: value_3
+      label: Hodnota 3
+      widget: string
+    - name: image
+      label: Fotografia
+      widget: image
+    - name: image_alt
+      label: Popis fotografie
+      widget: string
+  - name: process
+    label: Postup realizácie
+    file: content/process.json
+    format: json
+    fields:
+    - name: eyebrow
+      label: Označenie sekcie
+      widget: string
+    - name: heading
+      label: Nadpis
+      widget: string
+    - name: step_1_title
+      label: Krok 1 – názov
+      widget: string
+    - name: step_1_text
+      label: Krok 1 – popis
+      widget: text
+    - name: step_2_title
+      label: Krok 2 – názov
+      widget: string
+    - name: step_2_text
+      label: Krok 2 – popis
+      widget: text
+    - name: step_3_title
+      label: Krok 3 – názov
+      widget: string
+    - name: step_3_text
+      label: Krok 3 – popis
+      widget: text
+    - name: step_4_title
+      label: Krok 4 – názov
+      widget: string
+    - name: step_4_text
+      label: Krok 4 – popis
+      widget: text
+  - name: contact
+    label: Kontakt
+    file: content/contact.json
+    format: json
+    fields:
+    - name: eyebrow
+      label: Označenie sekcie
+      widget: string
+    - name: heading
+      label: Nadpis
+      widget: text
+    - name: description
+      label: Popis
+      widget: text
+    - name: button
+      label: Text tlačidla
+      widget: string
+    - name: email
+      label: E-mail
+      widget: string
+      required: false
+    - name: phone
+      label: Telefón
+      widget: string
+      required: false
+    - name: address
+      label: Adresa
+      widget: text
+      required: false
+  - name: footer
+    label: Pätička a sklenený efekt
+    file: content/footer.json
+    format: json
+    fields:
+    - name: tagline
+      label: Slogan
+      widget: string
+    - name: note
+      label: Poznámka pod sloganom
+      widget: string
+      required: false
+    - name: links_heading
+      label: Nadpis odkazov
+      widget: string
+    - name: services_link
+      label: Odkaz – služby
+      widget: string
+    - name: projects_link
+      label: Odkaz – projekty
+      widget: string
+    - name: about_link
+      label: Odkaz – o spoločnosti
+      widget: string
+    - name: contact_heading
+      label: Nadpis kontaktu
+      widget: string
+    - name: contact_button
+      label: Kontaktné tlačidlo
+      widget: string
+    - name: back_link
+      label: Odkaz na začiatok
+      widget: string
+    - name: copyright
+      label: Copyright
+      widget: string
+    - name: credit
+      label: Podpis tvorcu
+      widget: string
+      required: false
+    - name: image
+      label: Fotografia pozadia
+      widget: image
+    - name: glass_opacity
+      label: Nepriehľadnosť skla (%)
+      widget: number
+      value_type: int
+      min: 35
+      max: 90
+      step: 1
+      default: 61
+    - name: show_contact
+      label: Zobrazovať kontaktné údaje
+      widget: boolean
+      default: true
+  - name: settings
+    label: Dizajn a SEO
+    file: content/settings.json
+    format: json
+    fields:
+    - name: background
+      label: Pozadie
+      widget: color
+      allowInput: true
+    - name: panel
+      label: Pozadie sekcií
+      widget: color
+      allowInput: true
+    - name: text
+      label: Hlavný text
+      widget: color
+      allowInput: true
+    - name: accent
+      label: Akcent
+      widget: color
+      allowInput: true
+    - name: muted
+      label: Vedľajší text
+      widget: color
+      allowInput: true
+    - name: animations
+      label: Zapnúť animácie
+      widget: boolean
+      default: true
+    - name: seo_title
+      label: SEO názov
+      widget: string
+    - name: seo_description
+      label: SEO popis
+      widget: text

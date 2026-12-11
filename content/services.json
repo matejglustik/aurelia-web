@@ -1,0 +1,35 @@
+{
+  "eyebrow": "01 / Naše služby",
+  "heading": "Staviame s víziou.\nPracujeme s precíznosťou.",
+  "description": "Komplexný prístup ku každému projektu, bez kompromisov v kvalite spracovania.",
+  "items": [
+    {
+      "title": "Výstavba na kľúč",
+      "text": "Rodinné domy a komerčné stavby od základov až po finálne dokončenie.",
+      "icon": "house",
+      "shortcut": "Výstavba\nrodinných domov",
+      "image": "/assets/images/villa-lumina.webp"
+    },
+    {
+      "title": "Rekonštrukcie",
+      "text": "Modernizácia interiérov a exteriérov s rešpektom k charakteru stavby.",
+      "icon": "layers",
+      "shortcut": "Rekonštrukcie\na renovácie",
+      "image": "/assets/images/hero.webp"
+    },
+    {
+      "title": "Fasády a zateplenie",
+      "text": "Estetické a energeticky efektívne riešenia pre váš objekt.",
+      "icon": "wall",
+      "shortcut": "Zatepľovanie\na fasády",
+      "image": "/assets/images/urban-point.webp"
+    },
+    {
+      "title": "Projektové poradenstvo",
+      "text": "Pomoc s prípravou, plánovaním a koordináciou stavebného projektu.",
+      "icon": "plan",
+      "shortcut": "Projektovanie\na poradenstvo",
+      "image": "/assets/images/ridge-house.webp"
+    }
+  ]
+}
