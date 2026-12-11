@@ -1,19 +1,2 @@
 [build]
-  command = "node scripts/configure-cms.cjs"
   publish = "."
-
-[[redirects]]
-  from = "/admin"
-  to = "/admin/"
-  status = 301
-  force = true
-
-[[headers]]
-  for = "/admin/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/content/*"
-  [headers.values]
-    Cache-Control = "no-cache"
